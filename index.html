@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akshay K | Portfolio</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #ffffff;
+            --text-color: #1f2937;
+            --card-bg: #f3f4f6;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #111827;
+            --text-color: #f9fafb;
+            --card-bg: #1f2937;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); transition: 0.3s; line-height: 1.6; }
+        
+        nav { position: fixed; width: 100%; top: 0; background: var(--bg-color); padding: 1rem; display: flex; justify-content: space-around; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 1000; }
+        nav a { text-decoration: none; color: var(--text-color); font-weight: bold; }
+
+        section { padding: 80px 20px; max-width: 1000px; margin: auto; }
+        .hero { text-align: center; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        .hero h2 { color: var(--primary-color); margin-bottom: 20px; }
+        
+        .btn { background: var(--primary-color); color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; margin-top: 20px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+        .card { background: var(--card-bg); padding: 20px; border-radius: 8px; border-left: 5px solid var(--primary-color); }
+        
+        #theme-toggle { cursor: pointer; border: none; background: none; font-size: 1.5rem; }
+        
+        .skills-list { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; }
+        .skills-list li { background: var(--primary-color); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button id="theme-toggle">🌓</button>
+    </nav>
+
+    <section id="hero" class="hero">
+        <h1>Hi, I'm <span style="color: var(--primary-color)">Akshay K</span></h1> 
+        <h2>BCA Graduate | Aspiring Data Analyst</h2> 
+        <p>Motivated professional with a strong foundation in programming, databases, and front-end development.  Currently expanding expertise in Data Analytics, SQL, and Video Editing. </p>
+        <a href="Akshay.pdf" class="btn" download>Download Resume</a> 
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>I am a BCA graduate from KLE Society's S Nijalingappa College. I have a cumulative GPA of 6.5/10 and a background in CSBA.  I am passionate about transforming raw data into actionable insights. </p>
+        <div class="grid">
+            <div class="card">
+                <h3>Education</h3> [cite: 6]
+                <p><strong>BCA:</strong> KLE Society's S Nijalingappa College (2023-2026) </p>
+                <p><strong>PUC (CSBA):</strong> KLE'S Nijalingappa PU College (2021-2023) </p>
+            </div>
+            <div class="card">
+                <h3>Technical Skills</h3> 
+                <ul class="skills-list">
+                    <li>C</li> <li>Java</li> <li>Python</li> <li>HTML/CSS</li> <li>JavaScript</li> <li>MySQL</li> 
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Personal Portfolio</h3>
+                <p>A responsive recruiter-friendly website built using HTML, CSS, and JS to showcase my digital resume.</p> 
+                <p><strong>Tech:</strong> HTML, CSS, JS</p> 
+                <a href="#">GitHub Link</a>
+            </div>
+            <div class="card">
+                <h3>Data Analysis Project</h3>
+                <p>Expansion of SQL database knowledge to analyze and visualize data trends.</p>
+                <p><strong>Tech:</strong> MySQL, Python</p>
+                <a href="#">GitHub Link</a>
+            </div>
+            <div class="card">
+                <h3>Hardware & Networking Tool</h3>
+                <p>Project based on Hardware and Networking certification foundations.</p> 
+                <p><strong>Tech:</strong> C / Python</p>
+                <a href="#">GitHub Link</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <p><strong>Email:</strong> akshayakshu327@gmail.com</p> 
+        <p><strong>Phone:</strong> +91 7899251170</p> 
+        <p><strong>Location:</strong> Bengaluru, KA</p> 
+        <p><strong>Languages:</strong> English, Kannada, Hindi, Telugu</p> 
+    </section>
+
+    <script>
+        // Smooth Scroll 
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Theme Toggle (Dark/Light Mode) 
+        const toggleBtn = document.getElementById('theme-toggle');
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const targetTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', targetTheme);
+        });
+    </script>
+</body>
+</html>
